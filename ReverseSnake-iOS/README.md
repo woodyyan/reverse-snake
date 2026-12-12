@@ -244,7 +244,7 @@ xcrun simctl launch booted com.woodystudio.reversesnake -GCMock signedout -GCSho
   /tmp/sf-icon-gen $A/Icon-1024-Tinted.png tinted
   for z in 128:Logo 256:Logo@2x 384:Logo@3x; do sips -z ${z%%:*} ${z%%:*} $A/Icon-1024.png --out $L/${z#*:}.png; done
   ```
-- `Assets.xcassets` 已加入 Resources Build Phase，`ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon`；LaunchScreen 由 `UILaunchScreen_Generation` 自动生成。
+- `Assets.xcassets` 已加入 Resources Build Phase，`ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon`。启动屏由 `ReverseSnake/Info.plist` 的 `UILaunchScreen` 字典配置（`INFOPLIST_FILE` 与 `GENERATE_INFOPLIST_FILE = YES` 合并）：`UIColorName = LaunchBackground`（Color Set，Any `#F3EFE6` / Dark `#07090E`）、`UIImageName = LaunchLogo`（Image Set，96pt 透明 S 标记，Any 晨纸色板 / Dark 夜行色板）、`UIImageRespectsSafeAreaInsets = YES`。无 Storyboard、无 Swift 代码、无动画。设计稿 `Design/launch-screen/launch-preview.html`，重生成脚本 `Design/generate_launch_logo.swift`；启动屏由系统缓存，改后需卸载重装验证。
 - `GENERATE_INFOPLIST_FILE = YES` 时 `CFBundleName` 由 `PRODUCT_NAME` 固定生成（`ReverseSnake`），`INFOPLIST_KEY_CFBundleName` build setting 不生效；用户可见名称由 `CFBundleDisplayName` 决定，改游戏名只需改这一项 + 顶栏文案。
 - 真机部署需在 Target → Signing & Capabilities 里选择自己的 Development Team（工程已开启 Automatic 签名）。
 ## App Store 上架资料
